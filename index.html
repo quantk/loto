@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лото</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Русское лото</p>
+          <h1>Вытягиваем бочонки</h1>
+          <p class="subtitle">Настройте паузу, нажмите старт, приложение будет доставать числа и озвучивать их по-русски.</p>
+        </div>
+
+        <div class="current" aria-live="polite">
+          <span>Текущий бочонок</span>
+          <strong id="currentNumber">-</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <label class="field">
+          <span>Пауза между бочонками, сек.</span>
+          <input id="delayInput" type="number" min="1" max="60" value="5" />
+        </label>
+
+        <div class="controls">
+          <button id="startButton" class="primary">Старт</button>
+          <button id="pauseButton">Пауза</button>
+          <button id="drawButton">Достать сейчас</button>
+          <button id="resetButton" class="danger">Сброс</button>
+        </div>
+
+        <div class="status">
+          <span id="statusText">Готово к игре</span>
+          <span id="countdownText">Таймер остановлен</span>
+          <span id="counterText">0 / 90</span>
+        </div>
+      </section>
+
+      <section class="historyBlock">
+        <h2>Выпавшие бочонки</h2>
+        <div id="history" class="history" aria-label="Выпавшие числа"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
